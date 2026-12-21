@@ -8,30 +8,34 @@
     :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#22c55e; --danger:#ef4444; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--text); }
-    main { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
-    h1 { margin: 0 0 16px; font-size: 1.8rem; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px 10px 80px; }
+    h1 { margin: 0 0 10px; font-size: 1.4rem; }
     input, button { font: inherit; }
-    input[type=search], .form input[type=text] { width:100%; padding:12px 14px; font-size:1rem; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); }
-    .bar { display:flex; gap:8px; margin-bottom:16px; }
-    .btn { padding:12px 16px; border-radius:10px; border:none; background:var(--accent); color:#052e16; font-weight:700; cursor:pointer; white-space:nowrap; }
+    input[type=search], .form input[type=text] { width:100%; padding:9px 12px; font-size:1rem; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); }
+    .bar { display:flex; gap:8px; margin-bottom:10px; }
+    .btn { padding:9px 14px; border-radius:10px; border:none; background:var(--accent); color:#052e16; font-weight:700; cursor:pointer; white-space:nowrap; }
     .btn.sec { background:var(--card); color:var(--text); border:1px solid var(--line); }
     .form { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; display:none; gap:10px; flex-direction:column; }
     .form.open { display:flex; }
     .form .row { display:flex; gap:8px; flex-wrap:wrap; }
     .form img { max-width:160px; max-height:160px; border-radius:8px; display:none; }
     table { width:100%; border-collapse: collapse; background:var(--card); border-radius:12px; overflow:hidden; }
-    th, td { padding:12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:middle; }
-    th { background:#0b1220; color:var(--muted); font-weight:600; }
+    th, td { padding:5px 8px; text-align:right; border-bottom:1px solid var(--line); vertical-align:middle; }
+    th { background:#0b1220; color:var(--muted); font-weight:600; font-size:.85rem; }
     tr:last-child td { border-bottom:none; }
-    td.name { font-weight:600; }
-    td.weight { color:var(--accent); font-weight:700; font-size:1.1rem; }
+    tbody tr { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; background:var(--card); }
+    td.name { font-weight:600; font-size:.92rem; line-height:1.25; }
+    td.weight { color:var(--accent); font-weight:700; font-size:.95rem; white-space:nowrap; }
+    td.act { width:34px; padding:3px; }
+    .sortable-chosen, .sortable-chosen td { background:#2c3e57 !important; }
+    .sortable-ghost { opacity:.35; }
     td.name, td.weight { cursor:text; }
     td.name:hover, td.weight:hover { background:#273449; }
-    td input { width:100%; min-width:90px; padding:8px; border-radius:8px; border:1px solid var(--accent); background:#0b1220; color:var(--text); font-size:1rem; }
-    td img { width:110px; height:110px; object-fit:cover; border-radius:8px; cursor:zoom-in; display:block; background:#0b1220; }
-    .noimg { width:110px; height:110px; border-radius:8px; background:#0b1220; color:var(--muted); display:flex; align-items:center; justify-content:center; font-size:.8rem; }
-    .tools { display:flex; gap:6px; margin-top:6px; }
-    .tools button { flex:1; padding:6px; border-radius:8px; border:1px solid var(--line); background:#0b1220; color:var(--text); cursor:pointer; font-size:.8rem; }
+    td input { width:100%; min-width:90px; padding:6px; border-radius:8px; border:1px solid var(--accent); background:#0b1220; color:var(--text); font-size:1rem; user-select:text; -webkit-user-select:text; }
+    td img { width:52px; height:52px; object-fit:cover; border-radius:6px; cursor:zoom-in; display:block; background:#0b1220; -webkit-touch-callout:none; }
+    .noimg { width:52px; height:52px; border-radius:6px; background:#0b1220; color:var(--muted); display:flex; align-items:center; justify-content:center; font-size:.65rem; text-align:center; }
+    .tools { display:flex; flex-direction:column; gap:4px; }
+    .tools button { width:30px; height:24px; padding:0; border-radius:6px; border:1px solid var(--line); background:#0b1220; color:var(--text); cursor:pointer; font-size:.8rem; line-height:1; }
     #viewer { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:16px; cursor:zoom-out; }
     #viewer.open { display:flex; }
     #viewer img { max-width:100%; max-height:100%; border-radius:8px; }
@@ -39,7 +43,6 @@
     #toast.err { border-color:var(--danger); color:#fecaca; }
     .empty { text-align:center; color:var(--muted); padding:24px; }
     .hint { color:var(--muted); font-size:.85rem; margin-top:10px; }
-    @media (max-width:520px) { td img, .noimg { width:80px; height:80px; } th, td { padding:8px; } h1 { font-size:1.4rem; } }
   </style>
 </head>
 <body>
@@ -65,11 +68,11 @@
     </div>
 
     <table>
-      <thead><tr><th>מכשיר</th><th>תמונה</th><th>משקל</th></tr></thead>
+      <thead><tr><th>מכשיר</th><th>תמונה</th><th>משקל</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <div id="empty" class="empty" hidden>לא נמצאו מכשירים</div>
-    <div class="hint">לחיצה על שם או משקל מאפשרת לערוך אותם.</div>
+    <div class="hint">לחיצה על שם או משקל מאפשרת לערוך אותם. לחיצה ארוכה על שורה וגרירה משנה את הסדר.</div>
   </main>
 
   <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
@@ -77,6 +80,7 @@
   <div id="viewer"><img alt=""></div>
   <div id="toast"></div>
 
+  <script src="vendor/Sortable.min.js"></script>
   <script>
     const $ = id => document.getElementById(id);
     const rows = $('rows'), empty = $('empty'), viewer = $('viewer');
@@ -137,6 +141,16 @@
       };
     }
 
+    // לחיצה ארוכה וגרירה לשינוי סדר (מושבת בזמן חיפוש)
+    const sorter = Sortable.create(rows, {
+      delay: 250, delayOnTouchOnly: false, touchStartThreshold: 8, forceFallback: true,
+      filter: 'input,button', preventOnFilter: false, animation: 150,
+      onEnd: async () => {
+        machines = Array.from(rows.children).map(tr => tr._m);
+        await safeSave();
+      }
+    });
+
     function render() {
       const t = $('q').value.trim();
       const list = machines.filter(m => m.name.includes(t));
@@ -146,26 +160,29 @@
         const imgTd = document.createElement('td');
         if (m.image) {
           const i = document.createElement('img');
-          i.src = m.image; i.alt = m.name; i.loading = 'lazy';
+          i.src = m.image; i.alt = m.name; i.loading = 'lazy'; i.draggable = false;
           i.onclick = () => { viewer.querySelector('img').src = m.image; viewer.classList.add('open'); };
           imgTd.append(i);
         } else {
           const d = document.createElement('div'); d.className = 'noimg'; d.textContent = 'אין תמונה'; imgTd.append(d);
         }
         const tools = document.createElement('div'); tools.className = 'tools';
-        const photo = document.createElement('button'); photo.textContent = '📷 תמונה';
+        const photo = document.createElement('button'); photo.textContent = '📷'; photo.title = 'החלף תמונה';
         photo.onclick = () => { pickTarget = m; $('fileInput').click(); };
-        const del = document.createElement('button'); del.textContent = '🗑️';
+        const del = document.createElement('button'); del.textContent = '🗑️'; del.title = 'מחק';
         del.onclick = async () => {
           if (!confirm(`למחוק את "${m.name}"?`)) return;
           machines = machines.filter(x => x !== m); render(); await safeSave();
         };
-        tools.append(photo, del); imgTd.append(tools);
+        tools.append(photo, del);
+        const act = document.createElement('td'); act.className = 'act'; act.append(tools);
         const w = document.createElement('td'); w.className = 'weight'; w.textContent = m.weight; editable(w, m, 'weight');
-        tr.append(name, imgTd, w);
+        tr.append(name, imgTd, w, act);
+        tr._m = m;
         return tr;
       }));
       empty.hidden = list.length > 0;
+      sorter.option('disabled', t !== '');
     }
 
     async function handleFile(file, forNew) {
