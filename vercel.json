@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/store/list", "destination": "/api/machines" },
+    { "source": "/store/photo", "destination": "/api/upload" }
+  ]
+}

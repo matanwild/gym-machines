@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const { blobs } = await list({ prefix: PATH });
       const file = blobs.find(b => b.pathname === PATH);
-      if (!file) return res.status(404).json({ error: 'not found' });
+      if (!file) return res.status(200).json(null);
       const r = await fetch(`${file.url}?t=${Date.now()}`);
       return res.status(200).json(await r.json());
     }
