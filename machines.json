@@ -1,0 +1,112 @@
+[
+  {
+    "name": "מוט דאבליו עמידה יד קדמית",
+    "image": "",
+    "weight": "15 כול צד"
+  },
+  {
+    "name": "חזה שכיבה מוט ארוך",
+    "image": "images/machine-02.jpg",
+    "weight": "15 כול צד"
+  },
+  {
+    "name": "חזה יד אחורית ישיבה",
+    "image": "images/machine-03.jpg",
+    "weight": "15 כול צד"
+  },
+  {
+    "name": "רגליים ישיבה דחיפה מתקן",
+    "image": "images/machine-04.jpg",
+    "weight": "60 קילו"
+  },
+  {
+    "name": "רגליים ישיבה דחיפה 90 מעלות למטה",
+    "image": "images/machine-05.jpg",
+    "weight": "65 קילו"
+  },
+  {
+    "name": "רגליים דחיפה עמידה 45 מעלות למעלה",
+    "image": "images/machine-06.jpg",
+    "weight": "30 כול צד"
+  },
+  {
+    "name": "רגליים דחיפה עמידה 45 מעלות למטה",
+    "image": "images/machine-07.jpg",
+    "weight": "30 כול צד"
+  },
+  {
+    "name": "גב + יד קדמית ישיבה",
+    "image": "images/machine-08.jpg",
+    "weight": "35 כול צד"
+  },
+  {
+    "name": "גב ישיבה מוט ארוך פולי עליון",
+    "image": "images/machine-09.jpg",
+    "weight": "51.8 קילו"
+  },
+  {
+    "name": "גב ישיבה חתירה",
+    "image": "images/machine-10.jpg",
+    "weight": "58.5 קילו"
+  },
+  {
+    "name": "גב ישיבה חתירה מתקן",
+    "image": "images/machine-11.jpg",
+    "weight": "65.2"
+  },
+  {
+    "name": "חזה מתקן 2 משקולות צד",
+    "image": "images/machine-12.jpg",
+    "weight": "30 כול צד"
+  },
+  {
+    "name": "חזה ישיבה",
+    "image": "images/machine-13.jpg",
+    "weight": "78.9"
+  },
+  {
+    "name": "חזה ישיבה יותר טוב",
+    "image": "images/machine-14.jpg",
+    "weight": "72"
+  },
+  {
+    "name": "יד קדמית ישיבה",
+    "image": "images/machine-15.jpg",
+    "weight": "60"
+  },
+  {
+    "name": "יד קדימית ישיבה עם מוט W",
+    "image": "images/machine-16.jpg",
+    "weight": "15 כול צד"
+  },
+  {
+    "name": "מתקן עמידה יד קדימה",
+    "image": "images/machine-17.jpg",
+    "weight": "58.5 קילו"
+  },
+  {
+    "name": "מתקן עמידה יד אחורית",
+    "image": "images/machine-18.jpg",
+    "weight": "38.3 קילו"
+  },
+  {
+    "name": "מתקן עמידה יד אחורית נוסף",
+    "image": "images/machine-19.jpg",
+    "weight": "70 קילו"
+  },
+  {
+    "name": "יד אחורית ישיבה",
+    "image": "images/machine-20.jpg",
+    "weight": "45 כול צד"
+  },
+  {
+    "name": "כתפיים ישיבה הרמה 90 מעלות מתקן",
+    "image": "images/machine-21.jpg",
+    "weight": "12.5 כול צד"
+  },
+  {
+    "name": "כתפיים ישיבה",
+    "image": "images/machine-22.jpg",
+    "weight": "45.1"
+  }
+]
