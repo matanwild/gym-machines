@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>׳”׳׳©׳§׳׳™׳ ׳©׳׳™ ׳‘׳׳›׳•׳</title>
+  <title>המשקלים שלי במכון</title>
   <style>
     :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#22c55e; --danger:#ef4444; }
     * { box-sizing: border-box; }
@@ -44,32 +44,32 @@
 </head>
 <body>
   <main>
-    <h1>נ‹ן¸ ׳”׳׳©׳§׳׳™׳ ׳©׳׳™ ׳‘׳׳›׳•׳</h1>
+    <h1>🏋️ המשקלים שלי במכון</h1>
     <div class="bar">
-      <input id="q" type="search" placeholder="׳—׳™׳₪׳•׳© ׳׳›׳©׳™׳¨...">
-      <button class="btn" id="addToggle">ג• ׳”׳•׳¡׳£</button>
+      <input id="q" type="search" placeholder="חיפוש מכשיר...">
+      <button class="btn" id="addToggle">➕ הוסף</button>
     </div>
 
     <div class="form" id="addForm">
-      <input type="text" id="newName" placeholder="׳©׳ ׳”׳׳›׳©׳™׳¨">
-      <input type="text" id="newWeight" placeholder="׳׳©׳§׳ (׳׳׳©׳ 60 ׳§׳™׳׳•)">
+      <input type="text" id="newName" placeholder="שם המכשיר">
+      <input type="text" id="newWeight" placeholder="משקל (למשל 60 קילו)">
       <div class="row">
-        <button class="btn sec" id="camBtn" type="button">נ“· ׳¦׳׳ ׳×׳׳•׳ ׳”</button>
-        <button class="btn sec" id="fileBtn" type="button">נ–¼ן¸ ׳‘׳—׳¨ ׳×׳׳•׳ ׳”</button>
+        <button class="btn sec" id="camBtn" type="button">📷 צלם תמונה</button>
+        <button class="btn sec" id="fileBtn" type="button">🖼️ בחר תמונה</button>
       </div>
       <img id="preview" alt="">
       <div class="row">
-        <button class="btn" id="saveNew" type="button">׳©׳׳•׳¨</button>
-        <button class="btn sec" id="cancelNew" type="button">׳‘׳™׳˜׳•׳</button>
+        <button class="btn" id="saveNew" type="button">שמור</button>
+        <button class="btn sec" id="cancelNew" type="button">ביטול</button>
       </div>
     </div>
 
     <table>
-      <thead><tr><th>׳׳›׳©׳™׳¨</th><th>׳×׳׳•׳ ׳”</th><th>׳׳©׳§׳</th></tr></thead>
+      <thead><tr><th>מכשיר</th><th>תמונה</th><th>משקל</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <div id="empty" class="empty" hidden>׳׳ ׳ ׳׳¦׳׳• ׳׳›׳©׳™׳¨׳™׳</div>
-    <div class="hint">׳׳—׳™׳¦׳” ׳¢׳ ׳©׳ ׳׳• ׳׳©׳§׳ ׳׳׳₪׳©׳¨׳× ׳׳¢׳¨׳•׳ ׳׳•׳×׳.</div>
+    <div id="empty" class="empty" hidden>לא נמצאו מכשירים</div>
+    <div class="hint">לחיצה על שם או משקל מאפשרת לערוך אותם.</div>
   </main>
 
   <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
@@ -95,14 +95,14 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(machines)
       });
       if (!r.ok) throw new Error('save failed');
-      toast('׳ ׳©׳׳¨ ג“');
+      toast('נשמר ✓');
     }
 
     async function safeSave() {
-      try { await save(); } catch { toast('׳”׳©׳׳™׳¨׳” ׳ ׳›׳©׳׳”, ׳ ׳¡׳” ׳©׳•׳‘', true); }
+      try { await save(); } catch { toast('השמירה נכשלה, נסה שוב', true); }
     }
 
-    // ׳׳§׳˜׳™׳ ׳׳× ׳”׳×׳׳•׳ ׳” ׳׳₪׳ ׳™ ׳”׳”׳¢׳׳׳” ׳›׳“׳™ ׳©׳×׳¢׳׳” ׳׳”׳¨
+    // מקטין את התמונה לפני ההעלאה כדי שתעלה מהר
     async function shrink(file) {
       const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
       const scale = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
@@ -150,14 +150,14 @@
           i.onclick = () => { viewer.querySelector('img').src = m.image; viewer.classList.add('open'); };
           imgTd.append(i);
         } else {
-          const d = document.createElement('div'); d.className = 'noimg'; d.textContent = '׳׳™׳ ׳×׳׳•׳ ׳”'; imgTd.append(d);
+          const d = document.createElement('div'); d.className = 'noimg'; d.textContent = 'אין תמונה'; imgTd.append(d);
         }
         const tools = document.createElement('div'); tools.className = 'tools';
-        const photo = document.createElement('button'); photo.textContent = 'נ“· ׳×׳׳•׳ ׳”';
+        const photo = document.createElement('button'); photo.textContent = '📷 תמונה';
         photo.onclick = () => { pickTarget = m; $('fileInput').click(); };
-        const del = document.createElement('button'); del.textContent = 'נ—‘ן¸';
+        const del = document.createElement('button'); del.textContent = '🗑️';
         del.onclick = async () => {
-          if (!confirm(`׳׳׳—׳•׳§ ׳׳× "${m.name}"?`)) return;
+          if (!confirm(`למחוק את "${m.name}"?`)) return;
           machines = machines.filter(x => x !== m); render(); await safeSave();
         };
         tools.append(photo, del); imgTd.append(tools);
@@ -171,11 +171,11 @@
     async function handleFile(file, forNew) {
       if (!file) return;
       try {
-        toast('׳׳¢׳׳” ׳×׳׳•׳ ׳”...');
+        toast('מעלה תמונה...');
         const url = await upload(file);
-        if (forNew) { newImageUrl = url; $('preview').src = url; $('preview').style.display = 'block'; toast('׳”׳×׳׳•׳ ׳” ׳”׳•׳¢׳׳×׳” ג“'); }
+        if (forNew) { newImageUrl = url; $('preview').src = url; $('preview').style.display = 'block'; toast('התמונה הועלתה ✓'); }
         else { pickTarget.image = url; render(); await safeSave(); }
-      } catch { toast('׳”׳¢׳׳׳× ׳”׳×׳׳•׳ ׳” ׳ ׳›׳©׳׳”', true); }
+      } catch { toast('העלאת התמונה נכשלה', true); }
     }
 
     $('camBtn').onclick = () => { pickTarget = null; $('camInput').click(); };
@@ -191,7 +191,7 @@
     $('cancelNew').onclick = closeForm;
     $('saveNew').onclick = async () => {
       const name = $('newName').value.trim(), weight = $('newWeight').value.trim();
-      if (!name || !weight) return toast('׳—׳¡׳¨ ׳©׳ ׳׳• ׳׳©׳§׳', true);
+      if (!name || !weight) return toast('חסר שם או משקל', true);
       machines.push({ name, weight, image: newImageUrl });
       closeForm(); render(); await safeSave();
       window.scrollTo(0, document.body.scrollHeight);
